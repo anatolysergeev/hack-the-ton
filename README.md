@@ -2,4 +2,4 @@
 
 ## Project structure
 
-Solutions and notes for solving hack the ton challenge
+Solutions and notes for solving [hack the ton](https://www.hacktheton.com/) challenge
