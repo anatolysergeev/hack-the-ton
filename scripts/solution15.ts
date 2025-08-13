@@ -14,8 +14,8 @@ export async function run(provider: NetworkProvider) {
     // await sender.send({ value: toNano('0.01'), to: hackAddress, body: changeDestination });
 
     const mischieferAddress = Address.parse('kQCZ3r3hzPn4rQF3NaVYQ2zblYfWNXBqspqayei7U-lgRSdc');
-    // const mischiefBody = beginCell().storeStringTail("mischief").endCell();
-    // await sender.send({ value: toNano('0.07'), to: mischieferAddress, body: mischiefBody });
+    const mischiefBody = beginCell().storeStringTail("mischief").endCell();
+    await sender.send({ value: toNano('0.07'), to: mischieferAddress, body: mischiefBody });
 
 
     const mischieferContract = provider.open(LogicalMischieferContract.createFromAddress(mischieferAddress));
