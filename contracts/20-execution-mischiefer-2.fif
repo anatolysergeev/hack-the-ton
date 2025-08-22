@@ -1,0 +1,33 @@
+"Asm.fif" include
+"TonUtil.fif" include
+
+// message body:
+<b 24 32 u, 0 64 u, 1 Gram,
+"0QAodtGm2HSl4Xgg91MrLOEigJRl8Esij7Q5rZ4s0KS-942R" $>smca 2drop Addr,
+b> constant msg_body // we define the message body and store it in a constant named msg_body, so we can later use it
+
+<b 
+ // First we define CommonMsgInfo, we're gonna pick int_msg_info$0 so first bit will be => '0'
+ // as schema follows, want to disable ihr, allow bounces and is not bounced itself so we'll have => '011'
+ // next is source address which we'll use addr_none so => '00' (this will be overwritten when sent to correct address)
+ // concating all we'll get final bitstring => '011000' that we can append to builder
+ // Note: one can use 0x18 and append it as an 6-bit uint which will result in same outcome
+b{011000} s,
+// Now we parse and append the destination address
+"0QAodtGm2HSl4Xgg91MrLOEigJRl8Esij7Q5rZ4s0KS-942R" $>smca 2drop Addr,
+// Appending the amount
+   1 Gram,
+   // We now have extra_currencies which we'll have no, so a null dictionary will be needed => '0'
+   // ihr_fee and fwd_fee are zero which we'll encode as `VarUInteger 16`, it will be overwritten later
+   // created_lt and create_at fields will be zero so it could be overwritten later, they're 64-bit and 32-bit
+   // Now we go through message body:
+   // we append a zero bit to indicate there is no init field => '0'
+   // later we append another zero bit which indicates in-place serialization of the body
+   // All of these values are zeros so we sum the length (let's say its m) and write a m-bit 0 uint to builder
+   0 1 4 4 64 32 1 1 + + + + + + u,
+   // Now we parse msg_body cell to slice and append it to builder
+   msg_body <s s,
+b>
+// to be accessible by other contracts
+dup constant internal_msg
+2 boc+>B dup Bx. cr

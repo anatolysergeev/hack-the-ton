@@ -1,0 +1,30 @@
+"Asm.fif" include
+
+<{
+    10000000 PUSHINT      	//  '17=10000000
+    // 41: dest: address("0QAodtGm2HSl4Xgg91MrLOEigJRl8Esij7Q5rZ4s0KS-942R")
+    x{80050EDA34DB0E94BC2F041EEA65659C2450128CBE096451F68735B3C59A1497DEF_} PUSHSLICE	//  '17=10000000 '20
+    // 38: val msg = createMessage(
+    NEWC                  	//  '17=10000000 '20 b
+    b{010000} STSLICECONST	//  '17=10000000 '20 b
+    STSLICE               	//  '17=10000000 b
+    SWAP                  	//  b '17=10000000
+    STGRAMS               	//  b
+    0 PUSHINT
+    107 STUR              	//  b
+    ENDC                  	//  msg
+    // 43: msg.send(SEND_MODE_CARRY_ALL_BALANCE)
+    7 PUSHPOW2            	//  msg '77=128
+    SENDRAWMSG            	//
+    COMMIT
+
+    <{
+        NOP
+    }>s PUSHSLICE
+    BLESS
+    c0 POPCTR
+
+    44447777 PUSHINT
+}>c
+
+2 boc+>B dup Bx. cr
